@@ -46,7 +46,9 @@ a{color:inherit;text-decoration:none}h1,h2,p,ul{margin:0;padding:0}ul{list-style
 #scene{position:absolute;inset:0;perspective:150rem;perspective-origin:50% 46%;pointer-events:none}
 .leaf{visibility:hidden}.leaf.on{visibility:visible}
 .leaf,.st{position:absolute;left:0;top:0;width:calc(40rem/12);height:100%;transform-style:preserve-3d;transform-origin:0 50%}
-.leaf>.st,.st>.st{left:calc(40rem/12)}.leaf.on,.leaf.on .st,.leaf.on .fc{will-change:transform}
+.leaf>.st,.st>.st{left:calc(40rem/12)}
+/* the turning sheet is drawn at twice the detail and scaled down, so it stays sharp while it bends */
+.leaf{zoom:2;height:200%;transform-origin:0 0}.leaf.on{will-change:transform}
 .fc{position:absolute;inset:0 -.9px 0 0;overflow:hidden}
 .fc.b>.page{transform-origin:0 0}
 .fc>.page{inset:0 auto 0 auto;width:40rem}
@@ -72,6 +74,7 @@ a{color:inherit;text-decoration:none}h1,h2,p,ul{margin:0;padding:0}ul{list-style
 .open svg{display:block;width:2.6rem;height:1.5rem;margin:0 auto .2rem}
 
 /* ---------- menu pages ---------- */
+.item{background:url(texture.webp) 0 0/40rem auto,radial-gradient(85% 48% at 46% 24%,#dd1a26,var(--red) 38%,#ac0510 72%,var(--deep))}
 .band{position:absolute;right:1.2rem;top:0;bottom:0;width:4.4rem;background:linear-gradient(90deg,rgba(255,157,27,.26) 0 .6rem,rgba(255,157,27,.44) .6rem 3.8rem,rgba(255,157,27,.26) 3.8rem)}
 .band b{position:absolute;left:50%;bottom:calc(1.8rem + (var(--n)*var(--row) + 6.4rem)/2);white-space:nowrap;font:400 min(2.75rem,(var(--n)*var(--row) + 6.4rem)/16.5)/1 var(--display);color:#fff6e4;text-transform:uppercase;letter-spacing:.02em;transform:translate(-50%,50%) rotate(-90deg)}
 .in{position:absolute;inset:1.4rem 6.8rem 1.8rem 3.6rem;display:flex;flex-direction:column}
@@ -177,7 +180,7 @@ const MENU=[
 ];
 const $=s=>document.querySelector(s),book=$('#book'),holder=$('#pages'),scene=$('#scene'),left=$('#left'),cast=$('#cast');
 const ic=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
-holder.insertAdjacentHTML('beforeend',MENU.map(m=>`<section class="page ${m.cls||''}" data-name="${m.name}" style="--n:${m.items.length};--mx:${m.row}rem;--fs:${m.size}rem"><div class="band" aria-hidden="true"><b>${m.line}</b></div><div class="in"><div class="dish"><img src="${m.img}" alt="${m.alt}" width="900" height="700"></div><div class="bar"><h2>${m.name}</h2><span>${m.cls=='spec'?'Rs.':'Rs. for 12 pcs'}</span></div><ul class="list">${m.items.map(([n,p,q])=>`<li><span>${n}${q?`<em>${q}</em>`:''}</span><b>${p}</b></li>`).join('')}</ul></div><div class="gut"></div></section>`).join('')+
+holder.insertAdjacentHTML('beforeend',MENU.map(m=>`<section class="page item ${m.cls||''}" data-name="${m.name}" style="--n:${m.items.length};--mx:${m.row}rem;--fs:${m.size}rem"><div class="band" aria-hidden="true"><b>${m.line}</b></div><div class="in"><div class="dish"><img src="${m.img}" alt="${m.alt}" width="900" height="700"></div><div class="bar"><h2>${m.name}</h2><span>${m.cls=='spec'?'Rs.':'Rs. for 12 pcs'}</span></div><ul class="list">${m.items.map(([n,p,q])=>`<li><span>${n}${q?`<em>${q}</em>`:''}</span><b>${p}</b></li>`).join('')}</ul></div><div class="gut"></div></section>`).join('')+
 `<section class="page order" data-name="Order"><svg class="art" viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff9d1b" d="M0 58C30 68 44 114 40 172C26 138 12 126 0 120ZM400 116C382 106 366 104 352 108C374 120 390 138 400 158Z"/><path fill="url(#rg)" d="M0 76C46 86 52 142 96 184C158 240 262 238 312 168C338 132 366 124 400 144V700H0Z"/><path fill="#fff2da" d="M0 664C10 678 22 690 36 700H0ZM182 700C214 660 240 632 280 632C320 632 340 664 366 700Z"/></svg><img class="plate" src="hero.webp" width="1000" height="1000" alt=""><div class="go"><h2>Order now</h2><p>Home delivery service available</p>
 <a href="https://wa.me/923077039024?text=${encodeURIComponent("Assalam o Alaikum! I'd like to order from Seema's Kitchen.")}" target="_blank" rel="noopener">${ic('wa')}<span>Order on WhatsApp<b>+92 307 703 9024</b></span></a>
 <a href="tel:+923104854840">${ic('tel')}<span>Call to order<b>+92 310 485 4840</b></span></a>
@@ -240,7 +243,7 @@ function pose(L,p){
   let a=base,x=-20,z=0,sx=-20;const P=150,w=40/N;
   L.S.forEach((q,k)=>{
     if(k)a+=step;
-    q.s.style.transform=`rotateY(${(k?step:base).toFixed(3)}deg)`;
+    q.s.style.transform=`${k?'':'scale3d(.5,.5,.5) '}rotateY(${(k?step:base).toFixed(3)}deg)`;
     const r=Math.min(180,Math.max(0,-a))*Math.PI/180;
     /* which side of this strip faces the viewer, seen in perspective */
     x+=w*Math.cos(a*Math.PI/180);z-=w*Math.sin(a*Math.PI/180);
