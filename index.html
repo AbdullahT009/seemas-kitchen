@@ -199,11 +199,12 @@ function size(){
 /* Where the book sits. k: 0 closed, 1 open. On a phone the open book shows both pages, as on a
    desktop; view 1 brings the menu page up to full size for reading. */
 let view=0,small=.5,open=0;
+const back=.85; /* how far back the closed book lies on a phone; 1 fills the width */
 const mix=(a,b,t)=>a+(b-a)*t,both=()=>wide||view<.5;
 function shift(k){
   open=k;
   if(wide){book.style.transform=`translate3d(${k*W/2}px,0,0)`;return}
-  book.style.transform=`translate3d(${(k*(1-view)*W*small/2-k*(1-view)*3).toFixed(2)}px,0,0) scale(${mix(1,mix(small,1,view),k).toFixed(4)})`;
+  book.style.transform=`translate3d(${(k*(1-view)*W*small/2-k*(1-view)*3).toFixed(2)}px,0,0) scale(${mix(back,mix(small,1,view),k).toFixed(4)})`;
 }
 const zb=$('#zoom');
 function tools(){
@@ -319,7 +320,7 @@ addEventListener('pointermove',e=>{
   const dt=e.timeStamp-g.lt;if(dt>0){g.v=.6*(e.clientX-g.lx)/dt+.4*g.v;g.lx=e.clientX;g.lt=e.timeStamp}
   if(!flip)return;
   /* keep the free edge of the sheet under the finger */
-  const d=Math.max(0,(e.clientX-g.x)*-g.dir)/(W*(wide?1:view?1:cur&&flip.i?small:.72)),k=both()?1:1.12;g.d=d;
+  const d=Math.max(0,(e.clientX-g.x)*-g.dir)/(W*(wide?1:view?1:cur&&flip.i?small:.64)),k=both()?1:1.12;g.d=d;
   const c=g.dir>0?1-d*k:(both()?-1:-.12)+d*k;flip.want=Math.acos(Math.min(1,Math.max(-1,c)))/Math.PI;
   if(!g.q)g.q=requestAnimationFrame(()=>{if(!g)return;g.q=0;if(flip){flip.p=flip.want;pose(flip.L,flip.p)}});
 });
