@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seema's Kitchen menu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Samosas, rolls, kababs, sticks and specials with prices. Home delivery available.">
+<meta property="og:title" content="Seema's Kitchen menu">
+<meta property="og:description" content="Swipe through our menu. Home delivery available.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta name="theme-color" content="#1c0d07">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* 1rem = one fortieth of the page width, so the whole menu scales as one object */
+:root{--red:#c50f1a;--deep:#8f0009;--cream:#fff2da;--amber:#ffc04d;--orange:#ff9d1b;--ink:#1d0a07;--H:min(100dvh - 88px,76rem);
+  --display:'Lilita One','Arial Black',sans-serif;font-size:calc(min(100vw - 28px,(100dvh - 88px)/1.5)/40)}
+@media (min-width:760px) and (min-aspect-ratio:1/1){:root{--H:min(100dvh - 104px,60rem);font-size:calc(min(50vw - 76px,(100dvh - 104px)/1.44,480px)/40)}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{color-scheme:light;background:#1c0d07;color:var(--cream);font-family:Figtree,system-ui,sans-serif;font-weight:600;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+#table{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#dim{position:fixed;inset:0;background:radial-gradient(120% 75% at 50% 44%,rgba(12,4,1,0) 55%,rgba(12,4,1,.62) 100%),linear-gradient(rgba(12,4,1,0) 80%,rgba(12,4,1,.6))}
+
+/* ---------- the notebook ---------- */
+#book{position:fixed;left:50%;top:calc((100dvh - 74px - var(--H))/2 + 3px);width:40rem;height:var(--H);margin-left:-20rem;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;will-change:transform}
+#shadow,#stack{position:absolute;pointer-events:none}
+#shadow{inset:1rem -.4rem -.6rem .4rem;box-shadow:0 1.6rem 3.4rem 1rem rgba(0,0,0,.62),0 .4rem 1rem rgba(0,0,0,.5)}
+#stack{inset:.25rem -.42rem -.45rem 0;border-radius:.3rem .5rem .5rem .3rem;background:repeating-linear-gradient(90deg,#e9d6b6 0 1px,#b99f7c 1px 2px)}
+.page{position:absolute;inset:0;overflow:hidden;border-radius:.2rem .5rem .5rem .2rem;background:radial-gradient(85% 48% at 46% 24%,#dd1a26,var(--red) 38%,#ac0510 72%,var(--deep))}
+#pages>.page,#left{visibility:hidden}#pages>.page.on,#left.on{visibility:visible}
+#left{left:-40rem;right:auto;width:40rem;border-radius:.5rem .2rem .2rem .5rem;pointer-events:none}
+.gut{position:absolute;inset:0 auto 0 0;width:4.6rem;background:linear-gradient(90deg,rgba(30,0,0,.5),rgba(30,0,0,.12) 45%,transparent);pointer-events:none}
+.bk .gut{inset:0 0 0 auto;transform:scaleX(-1);opacity:.7}
+#cast{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,0,0,.75),rgba(20,0,0,.28) 60%,rgba(20,0,0,.05))}
+#scene{position:absolute;inset:0;perspective:150rem;perspective-origin:50% 46%;pointer-events:none}
+.leaf{visibility:hidden}.leaf.on{visibility:visible}
+.leaf,.st{position:absolute;left:0;top:0;width:calc(40rem/12);height:100%;transform-style:preserve-3d;transform-origin:0 50%}
+.leaf>.st,.st>.st{left:calc(40rem/12)}.leaf.on,.leaf.on .st,.leaf.on .fc{will-change:transform}
+.fc{position:absolute;inset:0 -.9px 0 0;overflow:hidden}
+.fc.b>.page{transform-origin:0 0}
+.fc>.page{inset:0 auto 0 auto;width:40rem}
+.fc>i{position:absolute;inset:0;background:#1a0000;opacity:0}
+#rings{position:absolute;left:-1.75rem;top:1.3rem;bottom:1.3rem;width:3.5rem;pointer-events:none;background:repeat-y 0 0/3.5rem 2.5rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 50'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='0'%3E%3Cstop stop-color='%23251810'/%3E%3Cstop offset='.28' stop-color='%23b99a72'/%3E%3Cstop offset='.5' stop-color='%23fff0d2'/%3E%3Cstop offset='.7' stop-color='%23806345'/%3E%3Cstop offset='1' stop-color='%231c110a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='%23140403'%3E%3Crect x='51' y='11' width='11' height='25' rx='3'/%3E%3Crect x='8' y='11' width='11' height='25' rx='3'/%3E%3C/g%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M14 22C22 7 48 7 56 20M14 34C22 19 48 19 56 32' stroke='%23000' stroke-opacity='.4' stroke-width='6' transform='translate(1 3)'/%3E%3Cpath d='M14 20C22 5 48 5 56 18M14 32C22 17 48 17 56 30' stroke='url(%23g)' stroke-width='4.4'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* ---------- cover ---------- */
+.art{position:absolute;inset:0;width:100%;height:100%}
+.cover,.order,.bk{background:var(--cream)}
+.plate{position:absolute;left:4rem;top:calc(var(--H)*.042);width:33.2rem;height:auto}
+.mark{position:absolute;left:3.6rem;top:1.7rem;width:4.4rem;height:4.4rem;color:var(--red)}
+.soc{position:absolute;right:1.6rem;top:1.7rem;display:flex;gap:.7rem}
+.soc a{display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--red);color:var(--cream);position:relative}
+.soc a::after{content:'';position:absolute;inset:-.35rem}
+.soc svg{width:2.1rem;height:2.1rem}
+.ttl{position:absolute;left:3.2rem;right:1.4rem;bottom:calc(var(--H)*.115);text-align:center;font-family:var(--display);font-weight:400}
+.ttl p{font-size:2.75rem;line-height:1.1;color:#fff;text-transform:uppercase}
+.ttl h1{position:relative;font-weight:400;color:var(--orange);text-transform:uppercase;line-height:.88;padding-top:.5rem}
+.ttl h1 span{display:block;white-space:nowrap}
+.ttl h1 span:nth-child(1){font-size:8.55rem}.ttl h1 span:nth-child(2){font-size:8.75rem}
+.ttl .tape{position:absolute;left:.6rem;right:.6rem;top:50%;margin-top:-1.55rem;padding:.62rem 0 .55rem;background:var(--cream);color:var(--ink);font-size:2.25rem;line-height:1;transform:rotate(-3deg);box-shadow:0 .5rem 1rem rgba(70,0,0,.4)}
+.open{position:absolute;right:4.6rem;bottom:.9rem;width:13rem;text-align:center;font-size:1.55rem;line-height:1.15;font-weight:800;color:var(--deep)}
+.open svg{display:block;width:2.6rem;height:1.5rem;margin:0 auto .2rem}
+
+/* ---------- menu pages ---------- */
+.band{position:absolute;right:1.7rem;top:0;bottom:0;width:4.8rem;background:linear-gradient(90deg,rgba(255,157,27,.26) 0 .7rem,rgba(255,157,27,.44) .7rem 4.1rem,rgba(255,157,27,.26) 4.1rem)}
+.band b{position:absolute;left:50%;top:50%;white-space:nowrap;font:400 2.75rem/1 var(--display);color:#fff6e4;text-transform:uppercase;letter-spacing:.02em;transform:translate(-50%,-50%) rotate(-90deg)}
+.in{position:absolute;inset:1.2rem 8rem 1.8rem 3.7rem;display:flex;flex-direction:column}
+.dish{flex:1 1 15rem;min-height:0;position:relative}
+.dish img{position:absolute;left:-1.9rem;bottom:-.9rem;width:31.8rem;height:calc(100% + 1.2rem);object-fit:contain;object-position:50% 60%}
+.bar{position:relative;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.1rem .65rem;background:var(--cream);color:var(--ink);box-shadow:0 .5rem 1.1rem rgba(60,0,0,.35)}
+.bar h2{font:400 3.3rem/1 var(--display);text-transform:uppercase}
+.bar span{font-size:1.5rem;font-weight:700}
+.list{flex:0 1 auto;display:flex;flex-direction:column;padding-top:.7rem}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:.8rem;height:clamp(2.9rem,calc((var(--H) - 25rem)/var(--n)),var(--mx,3.9rem));font-size:1.76rem;line-height:1.1;border-bottom:1px solid rgba(255,242,218,.2)}
+.list li:last-child{border:0}
+.list em{font-style:normal;font-size:1.45rem;color:var(--amber);margin-left:.6rem;white-space:nowrap}
+.list b{font-size:2rem;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums}
+.spec{--mx:5.4rem}.spec em{display:block;margin:.25rem 0 0}.spec b{font:400 2.5rem/1 var(--display)}.few{--mx:4.8rem}.few li{font-size:1.95rem}.few b{font-size:2.2rem}
+
+/* ---------- order page ---------- */
+.order .plate{top:calc(var(--H)*-.13)}
+.go{position:absolute;left:4.2rem;right:2.4rem;bottom:calc(var(--H)*.135)}
+.go h2{white-space:nowrap;font:400 6.1rem/.9 var(--display);color:var(--orange);text-transform:uppercase;text-align:center}
+.go p{margin:.7rem 0 1.5rem;text-align:center;font-size:1.8rem;color:#fff}
+.go a{display:flex;align-items:center;gap:1.2rem;min-height:5.6rem;padding:.6rem 1.4rem;margin-top:.9rem;border-radius:.4rem;background:var(--cream);color:var(--ink);font-size:1.5rem;line-height:1.2}
+.go a b{display:block;font-size:2.05rem;font-weight:800}
+.go a svg{flex:none;width:2.9rem;height:2.9rem;color:var(--red)}
+.go a:first-of-type{background:var(--orange)}.go a:first-of-type svg{color:var(--ink)}
+
+/* ---------- reverse of every sheet ---------- */
+.bk{background:radial-gradient(70% 45% at 50% 42%,#fffaf0,#fff2da 60%,#f8e3bf)}
+.bk .bt,.bk .bb{position:absolute;left:0;width:100%;height:auto}.bk .bt{top:0}.bk .bb{bottom:0}
+.bk .logo{position:absolute;left:5.4rem;width:28.5rem;height:auto;top:calc((var(--H) - 9rem)/2);transform:translateY(-50%)}
+
+/* ---------- controls ---------- */
+nav{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));height:52px;display:flex;align-items:center;justify-content:center;gap:14px}
+nav>button{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--cream);color:var(--deep);box-shadow:0 4px 14px rgba(0,0,0,.5);transition:opacity .3s,transform .15s}
+nav>button:active{transform:scale(.93)}nav>button:disabled{opacity:.28;cursor:default}
+nav svg{width:22px;height:22px}
+#where{width:210px;text-align:center}
+#name{font:400 19px/1 var(--display);color:#fff6e4;text-shadow:0 1px 6px #000}
+#dots{display:flex;justify-content:center}
+#dots button{width:30px;height:28px;display:grid;place-items:center}
+#dots i{width:8px;height:8px;border-radius:5px;background:var(--cream);opacity:.5;transition:width .35s,opacity .35s,background .35s}
+#dots [aria-current] i{width:22px;opacity:1;background:var(--orange)}
+</style>
+</head>
+<body>
+<picture><source media="(min-aspect-ratio:1/1)" srcset="table-wide.jpg"><img id="table" src="table.jpg" alt=""></picture>
+<div id="dim"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="sam" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12C58 22 84 66 90 80C78 88 26 90 10 82C16 64 40 22 50 12Z"/><path d="M50 13C47 36 45 62 47 86M62 42L70 56M36 50L30 62"/></g></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.8c.5-.2 1.100 0 1.400.5l2 3.600c.3.500.2 1.100-.2 1.500L8.300 9.900c1 2.300 3.500 4.800 5.800 5.800l1.500-1.500c.4-.4 1-.5 1.500-.2l3.600 2c.5.300.7.9.5 1.400-.6 2-2.400 3.600-4.600 3.400C9.400 20.200 3.800 14.600 3.200 7.400 3 5.200 4.600 3.400 6.600 2.800Z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.500 20.500 4.900 16A8.700 8.700 0 1 1 8.200 19.200Z"/><path fill="currentColor" d="M9.400 7.300c.3 0 .5.100.6.400l.7 1.600c.1.300 0 .5-.1.700l-.6.700c.6 1.200 1.600 2.200 2.900 2.800l.8-.8c.2-.2.500-.3.700-.2l1.600.8c.3.100.4.400.3.700-.2 1.100-1.200 1.900-2.300 1.700-3-.4-5.700-3-6.200-6.100-.1-1.100.600-2.100 1.600-2.300Z"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17" cy="7" r="1.300" fill="currentColor"/></symbol>
+</defs></svg>
+
+<main id="book" aria-label="Menu. Swipe or tap to turn the page">
+<div id="shadow"></div><div id="stack"></div>
+<div class="page bk" id="left" aria-hidden="true"></div>
+<div id="pages">
+<section class="page cover on" data-name="Cover">
+<svg class="art" viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="rg" cx=".5" cy=".42" r=".62"><stop stop-color="#e01b27"/><stop offset=".55" stop-color="#b90812"/><stop offset="1" stop-color="#8f0009"/></radialGradient></defs>
+<path fill="#ff9d1b" d="M0 168C30 178 44 226 40 286C26 250 12 236 0 230ZM400 262C382 252 366 250 352 254C374 266 390 286 400 306Z"/>
+<path fill="url(#rg)" d="M0 186C46 196 52 262 96 316C158 388 262 384 312 304C338 262 366 268 400 292V700H0Z"/>
+<path fill="#fff2da" d="M0 664C10 678 22 690 36 700H0ZM182 700C214 660 240 632 280 632C320 632 340 664 366 700Z"/></svg>
+<img class="plate" src="hero.webp" width="1000" height="1000" alt="Round white plate of golden samosas with green chutney, lemon and chillies" fetchpriority="high">
+<svg class="mark" aria-hidden="true"><use href="#sam"/></svg>
+<div class="soc"><a href="tel:+923104854840" aria-label="Call +92 310 485 4840"><svg aria-hidden="true"><use href="#tel"/></svg></a><a href="https://wa.me/923077039024" target="_blank" rel="noopener" aria-label="WhatsApp +92 307 703 9024"><svg aria-hidden="true"><use href="#wa"/></svg></a><a href="https://instagram.com/seema.s_kitchen1" target="_blank" rel="noopener" aria-label="Instagram seema.s_kitchen1"><svg aria-hidden="true"><use href="#ig"/></svg></a></div>
+<div class="ttl"><p>Our food menu</p><h1><span>Seema’s</span><span>Kitchen</span><span class="tape">Pure and healthy</span></h1></div>
+<p class="open"><svg viewBox="0 0 26 15" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 7.500H3M9 1.500 3 7.500l6 6"/></svg>Swipe to open</p>
+<div class="gut"></div>
+</section>
+</div>
+<div id="cast"></div>
+<div id="scene" aria-hidden="true"></div>
+<div id="rings"></div>
+</main>
+
+<nav aria-label="Menu pages">
+<button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div id="where"><div id="name" aria-live="polite">Cover</div><div id="dots"></div></div>
+<button id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+
+<script>
+{
+/* ===== The menu. Change names and prices here: [name, price, quantity if it isn't 12 pcs] ===== */
+const MENU=[
+ {name:'Samosas',img:'samosa.webp',alt:'Plate of golden samosas with green chutney',line:'Golden, crispy, gone too fast',items:[
+  ['Chicken BBQ Samosa',525],['Chicken Samosa',525],['Chinese Samosa',480],['Chicken Macaroni Samosa',550],['Pizza Samosa',650],['Chicken Cheese Samosa',650],['Beef Qeema Samosa',600],['Potato Samosa',850,'25 pcs'],['Chicken Malai Boti Samosa',675],['Chicken Achari Samosa',525],['Chicken Tandoori Samosa',650]]},
+ {name:'Rolls',img:'rolls.webp',alt:'Stack of crispy rolls with chilli sauce',line:'One roll is never enough',cls:'few',items:[
+  ['Chinese Roll',900],['Pizza Roll',1150],['Macaroni Roll',900],['Spaghetti Roll',950],['Chicken BBQ Roll',1000]]},
+ {name:'Kababs',img:'kabab.webp',alt:'Seekh kababs with lemon and onion',line:'Big spice in every single bite',items:[
+  ['Chicken Burger Patty',1650],['Chicken Potato Kabab',900],['Chicken Shami Kabab',950],['Chicken Seekh Kabab',1300],['Chicken Chapli Kabab',1250],['Chicken Kafta Kabab',1000],['Beef Seekh Kabab',1700],['Beef Chapli Kabab',1700],['Beef Shami Kabab',1150]]},
+ {name:'Sticks',img:'sticks.webp',alt:'Crispy chicken drum sticks with dip',line:'Grab one, then grab another',items:[
+  ['Chicken Drum Sticks',950,'6 pcs'],['Chicken Tikka Sticks',950,'6 sticks'],['Chicken Kofta',1000],['Beef Kofta',1150],['Chicken Bread Bites',1050],['Chicken Shots',950],['Chicken Donuts',1550]]},
+ {name:'Specials',img:'noodle.webp',alt:'Bowl of chicken chow mein',line:'Made for the whole table',cls:'spec',items:[
+  ['Chicken Cheese Balls',1400,'12 pcs'],['Chicken Pasta',2800,'6–8 persons'],['Chicken Chow Mein',2800,'6–8 persons'],['Chicken Haleem',1000,'1 kg'],['Chicken Cheese Parcels',1400,'Min 12 pcs']]}
+];
+const $=s=>document.querySelector(s),book=$('#book'),holder=$('#pages'),scene=$('#scene'),left=$('#left'),cast=$('#cast');
+const ic=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
+holder.insertAdjacentHTML('beforeend',MENU.map(m=>`<section class="page" data-name="${m.name}"><div class="band" aria-hidden="true"><b>${m.line}</b></div><div class="in"><div class="dish"><img src="${m.img}" alt="${m.alt}" width="900" height="700"></div><div class="bar"><h2>${m.name}</h2><span>${m.cls=='spec'?'Rs.':'Rs. for 12 pcs'}</span></div><ul class="list ${m.cls||''}" style="--n:${m.items.length}">${m.items.map(([n,p,q])=>`<li><span>${n}${q?`<em>${q}</em>`:''}</span><b>${p}</b></li>`).join('')}</ul></div><div class="gut"></div></section>`).join('')+
+`<section class="page order" data-name="Order"><svg class="art" viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff9d1b" d="M0 118C30 128 44 176 40 236C26 200 12 186 0 180ZM400 176C382 166 366 164 352 168C374 180 390 200 400 220Z"/><path fill="url(#rg)" d="M0 136C46 146 52 206 96 250C158 306 262 304 312 232C338 194 366 184 400 206V700H0Z"/><path fill="#fff2da" d="M0 664C10 678 22 690 36 700H0ZM182 700C214 660 240 632 280 632C320 632 340 664 366 700Z"/></svg><img class="plate" src="hero.webp" width="1000" height="1000" alt=""><div class="go"><h2>Order now</h2><p>Home delivery service available</p>
+<a href="https://wa.me/923077039024?text=${encodeURIComponent("Assalam o Alaikum! I'd like to order from Seema's Kitchen.")}" target="_blank" rel="noopener">${ic('wa')}<span>Order on WhatsApp<b>+92 307 703 9024</b></span></a>
+<a href="tel:+923104854840">${ic('tel')}<span>Call to order<b>+92 310 485 4840</b></span></a>
+<a href="https://instagram.com/seema.s_kitchen1" target="_blank" rel="noopener">${ic('ig')}<span>Follow on Instagram<b>seema.s_kitchen1</b></span></a></div><div class="gut"></div></section>`);
+left.innerHTML=`<img class="bt" src="back-top.webp" alt=""><img class="bb" src="back-bottom.webp" alt=""><img class="logo" src="logo.svg" alt="Seema’s Kitchen"><div class="gut"></div>`;
+
+const pages=[...holder.children],LAST=pages.length-1,N=12,slug=i=>pages[i].dataset.name.toLowerCase();
+$('#dots').innerHTML=pages.map((p,i)=>`<button aria-label="${p.dataset.name}" data-i="${i}"><i></i></button>`).join('');
+const dots=[...$('#dots').children],calm=matchMedia('(prefers-reduced-motion:reduce)');
+let cur=0,flip=null,raf=0,touched=false,wide=false,W=360;
+
+/* whole-pixel strips, so the bending sheet shows no seams */
+function size(){
+  document.documentElement.style.fontSize='';
+  const w=parseFloat(getComputedStyle(document.documentElement).fontSize)*40;
+  W=Math.floor(w/N)*N;document.documentElement.style.fontSize=W/40+'px';
+  wide=matchMedia('(min-width:760px) and (min-aspect-ratio:1/1)').matches;shift(cur?1:0);
+}
+const shift=k=>book.style.transform=wide?`translate3d(${k*W/2}px,0,0)`:'translate3d(0,0,0)';
+
+/* a sheet is N strips, each hinged on the one before it: front = the page, back = plain side */
+const leaves=[];
+function leaf(i){
+  if(leaves[i])return leaves[i];
+  const S=[];let host=scene;
+  for(let k=0;k<N;k++){
+    const s=document.createElement('div');s.className=k?'st':'leaf';
+    const face=(src,off,back)=>{const f=document.createElement('div');f.className='fc'+(back?' b':'');const p=src.cloneNode(true);p.removeAttribute('id');p.classList.add('on');p.inert=true;p.style.left=off+'rem';if(back)p.style.transform='translateX(40rem) scaleX(-1)';p.style.visibility='inherit';p.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));const d=document.createElement('i');f.append(p,d);s.append(f);return{e:f,d}};
+    S.push({s,f:face(pages[i],-40/N*k),b:face(left,-40/N*k,true)});
+    host.append(s);host=s;
+  }
+  return leaves[i]={S,el:S[0].s};
+}
+function pose(L,p){
+  const arc=Math.sin(Math.PI*p),bend=arc*(62-34*p),base=-180*p+bend*.55,step=-bend/(N-1);
+  let a=base,x=-20,z=0,sx=-20;const P=150,w=40/N;
+  L.S.forEach((q,k)=>{
+    if(k)a+=step;
+    q.s.style.transform=`rotateY(${(k?step:base).toFixed(3)}deg)`;
+    const r=Math.min(180,Math.max(0,-a))*Math.PI/180;
+    /* which side of this strip faces the viewer, seen in perspective */
+    x+=w*Math.cos(a*Math.PI/180);z-=w*Math.sin(a*Math.PI/180);
+    const nx=x*P/(P-z),back=nx<sx;sx=nx;
+    if(q.back!==back){q.back=back;q.f.e.style.visibility=back?'hidden':'inherit';q.b.e.style.visibility=back?'inherit':'hidden'}
+    q.f.d.style.opacity=(.62*Math.sin(Math.min(r,Math.PI/2))**1.4).toFixed(3);
+    q.b.d.style.opacity=(r<Math.PI/2?.5:.5*Math.sin(r)**1.2).toFixed(3);
+  });
+  cast.style.opacity=(p<=0||p>=1?0:.95*Math.sin(Math.PI*Math.min(1,p*.9+.08))*(1-p*.55)).toFixed(3);
+  if(flip&&flip.i===0)shift(p);
+}
+/* on a phone the turned half is off-screen, so no time is spent there */
+const far=v=>wide?1:v;
+/* flip = {i: sheet being turned, under: page beneath it, p, from} */
+function begin(dir,to){
+  const next=dir>0,i=next?cur:to??cur-1,target=next?to??cur+1:i;
+  if(target<0||target>LAST||target===cur)return null;
+  const L=leaf(i),under=next?target:cur;
+  flip={i,under,target,L,p:next?0:far(.58),end:next?far(.82):0,rest:next?0:far(.7),home:cur};
+  pose(L,flip.p);L.el.classList.add('on');
+  pages.forEach((g,k)=>g.classList.toggle('on',k===under));
+  left.classList.toggle('on',i>0);
+  return flip;
+}
+function settle(at){
+  const f=flip;flip=null;cancelAnimationFrame(raf);cur=at;
+  pages.forEach((g,k)=>{g.classList.toggle('on',k===cur);g.inert=k!==cur});
+  left.classList.toggle('on',cur>0);shift(cur?1:0);cast.style.opacity=0;
+  if(f)f.L.el.classList.remove('on');
+  label(cur);
+  try{history.replaceState(null,'',cur?'#'+slug(cur):location.pathname+location.search)}catch{}
+  warm();
+}
+function label(i){
+  $('#name').textContent=pages[i].dataset.name;$('#prev').disabled=!i;$('#next').disabled=i===LAST;
+  dots.forEach((d,k)=>k===i?d.setAttribute('aria-current','page'):d.removeAttribute('aria-current'));
+}
+function run(to,ease,ms,done){
+  const f=flip,a=f.p,t0=performance.now();cancelAnimationFrame(raf);
+  (function tick(t){
+    const u=Math.min(1,Math.max(0,(t-t0)/ms));f.p=a+(to-a)*ease(u);pose(f.L,f.p);
+    if(u<1)raf=requestAnimationFrame(tick);else done();
+  })(t0);
+}
+const at=()=>flip&&!flip.peek&&!flip.live?flip.target:cur;
+const glide=u=>.5-.5*Math.cos(Math.PI*u),land=u=>1-(1-u)**3;
+function go(to){
+  if(flip){const f=flip;settle(f.live||f.peek?f.home:f.target)}
+  if(to<0||to>LAST||to===cur)return;
+  if(calm.matches)return settle(to);
+  const f=begin(to>cur?1:-1,to);if(!f)return;
+  label(to);
+  /* one frame to paint the sheet before it moves */
+  raf=requestAnimationFrame(()=>raf=requestAnimationFrame(()=>run(f.end,glide,wide?1000:780,()=>settle(f.target))));
+}
+/* build neighbouring sheets while nothing is moving */
+const idle=window.requestIdleCallback||(f=>setTimeout(f,120));
+function warm(){for(const i of[cur,cur-1])if(i>=0&&i<LAST&&!leaves[i])idle(()=>{if(!flip)leaf(i)})}
+
+/* ---------- finger, mouse and keys ---------- */
+let g=null,swallow=false;
+book.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button)return;touched=true;swallow=false;
+  if(flip)settle(flip.peek?flip.home:flip.target);
+  g={x:e.clientX,y:e.clientY,id:e.pointerId,link:e.target.closest('a'),lx:e.clientX,lt:e.timeStamp,v:0};
+});
+addEventListener('pointermove',e=>{
+  if(!g||e.pointerId!==g.id)return;
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(!g.on){
+    if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(dy))return;
+    g.on=true;swallow=true;g.x=e.clientX;g.dir=dx<0?1:-1;
+    if(!calm.matches){const f=begin(g.dir);if(f)f.live=true}
+    try{book.setPointerCapture(g.id)}catch{}
+    return;
+  }
+  const dt=e.timeStamp-g.lt;if(dt>0){g.v=.6*(e.clientX-g.lx)/dt+.4*g.v;g.lx=e.clientX;g.lt=e.timeStamp}
+  if(!flip)return;
+  /* keep the free edge of the sheet under the finger */
+  const d=Math.max(0,(e.clientX-g.x)*-g.dir)/W,k=wide?1:1.12;g.d=d;
+  const c=g.dir>0?1-d*k:(wide?-1:-.12)+d*k;flip.want=Math.acos(Math.min(1,Math.max(-1,c)))/Math.PI;
+  if(!g.q)g.q=requestAnimationFrame(()=>{if(!g)return;g.q=0;if(flip){flip.p=flip.want;pose(flip.L,flip.p)}});
+});
+function up(e){
+  if(!g||e.pointerId!==g.id)return;const h=g;g=null;
+  if(h.on){
+    const v=e.timeStamp-h.lt>90?0:h.v;
+    if(!flip){if(calm.matches&&e.type==='pointerup')go(cur+h.dir);return}
+    const f=flip,fwd=-h.dir*v,keep=fwd>.22&&e.type==='pointerup'||h.d>.36&&fwd>-.2,to=keep?f.end:f.rest;
+    if(keep)label(f.target);
+    run(to,land,Math.max(260,(wide?780:640)*Math.min(1,Math.abs(to-f.p)*1.3)**.5),()=>settle(keep?f.target:f.home));
+  }else if(e.type==='pointerup'&&!h.link){
+    const r=book.getBoundingClientRect();go(cur+(e.clientX<r.left+r.width*.3?-1:1));
+  }
+}
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+book.addEventListener('click',e=>{if(swallow){e.preventDefault();swallow=false}},true);
+book.addEventListener('dragstart',e=>e.preventDefault());
+$('#next').onclick=()=>{touched=true;go(at()+1)};
+$('#prev').onclick=()=>{touched=true;go(at()-1)};
+$('#dots').onclick=e=>{const b=e.target.closest('button');if(b){touched=true;go(+b.dataset.i)}};
+addEventListener('keydown',e=>{const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){touched=true;go(at()+d)}});
+
+/* ---------- start ---------- */
+const route=()=>{const i=pages.findIndex((p,k)=>'#'+slug(k)===location.hash);return i<0?0:i};
+addEventListener('hashchange',()=>go(route()));
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(size,60)});
+size();settle(route());
+/* the cover lifts a little, to show that it opens */
+Promise.all([document.fonts?.ready,...[...document.images].slice(0,2).map(i=>i.decode?.().catch(()=>{}))]).then(()=>setTimeout(function peek(n=0){
+  if(touched||cur||flip||calm.matches)return;
+  const f=begin(1);f.peek=true;const u=t=>Math.sin(Math.PI*glide(t));
+  run(.13,u,1500,()=>{settle(0);if(n<2)setTimeout(()=>peek(n+1),2600)});
+},900));
+}
+</script>
+</body>
+</html>
