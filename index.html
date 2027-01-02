@@ -171,15 +171,15 @@ nav svg{width:16px;height:16px}
 /* ===== The menu. Change names and prices here: [name, price, quantity if it isn't 12 pcs] ===== */
 const MENU=[
  {name:'Samosas',row:3.8,size:1.9,img:'samosa.webp',alt:'Plate of golden samosas with green chutney',line:'Golden, crispy, gone too fast',items:[
-  ['Chicken BBQ Samosa',525],['Chicken Samosa',525],['Chinese Samosa',480],['Chicken Macaroni Samosa',550],['Pizza Samosa',650],['Chicken Cheese Samosa',650],['Beef Qeema Samosa',600],['Potato Samosa',850,'25 pcs'],['Chicken Malai Boti Samosa',675],['Chicken Achari Samosa',525],['Chicken Tandoori Samosa',650]]},
+  ['Chicken BBQ Samosa',525],['Chicken Samosa',550],['Chicken Chinese Samosa',525],['Chicken Macaroni Samosa',550],['Pizza Samosa',675],['Chicken Cheese Samosa',675],['Beef Qeema Samosa',650],['Potato Samosa',950,'25 pcs'],['Chicken Malai Boti Samosa',680],['Chicken Achari Samosa',550],['Chicken Tandoori Samosa',650]]},
  {name:'Rolls',row:5.7,size:2.25,img:'rolls.webp',alt:'Stack of crispy rolls with chilli sauce',line:'One roll is never enough',items:[
-  ['Chinese Roll',900],['Pizza Roll',1150],['Macaroni Roll',900],['Spaghetti Roll',950],['Chicken BBQ Roll',1000]]},
+  ['Chinese Roll',950],['Pizza Roll',1200],['Macaroni Roll',1000],['Spaghetti Roll',1000],['Chicken BBQ Roll',1100],['Chicken Cheese Roll',1200]]},
  {name:'Kababs',row:4.35,size:2,img:'kabab.webp',alt:'Seekh kababs with lemon and onion',line:'Big spice in every single bite',items:[
-  ['Chicken Burger Patty',1650],['Chicken Potato Kabab',900],['Chicken Shami Kabab',950],['Chicken Seekh Kabab',1300],['Chicken Chapli Kabab',1250],['Chicken Kafta Kabab',1000],['Beef Seekh Kabab',1700],['Beef Chapli Kabab',1700],['Beef Shami Kabab',1150]]},
- {name:'Sticks',row:4.9,size:2,img:'sticks.webp',alt:'Crispy chicken drum sticks with dip',line:'Grab one, then grab another',items:[
-  ['Chicken Drum Sticks',950,'6 pcs'],['Chicken Tikka Sticks',950,'6 sticks'],['Chicken Kofta',1000],['Beef Kofta',1150],['Chicken Bread Bites',1050],['Chicken Shots',950],['Chicken Donuts',1550]]},
+  ['Chicken Burger Patty',1700],['Chicken Potato Kabab',950],['Chicken Shami Kabab',1050],['Chicken Seekh Kabab',1450],['Chicken Chapli Kabab',1400],['Chicken Kafta Kabab',1150],['Beef Seekh Kabab',1800],['Beef Chapli Kabab',1800],['Beef Shami Kabab',1250]]},
+ {name:'Sticks',row:4.9,size:1.82,img:'sticks.webp',alt:'Crispy chicken drum sticks with dip',line:'Grab one, then grab another',items:[
+  ['Chicken Drum Sticks',1050,'6 pcs'],['Chicken Tikka Sticks',1050,'6 sticks'],['Chicken Kofta',1150],['Beef Kofta',1250],['Chicken Bread Bites',1100],['Chicken Shots',950],['Chicken Donuts',1650]]},
  {name:'Specials',row:6.2,size:1.95,img:'noodle.webp',alt:'Bowl of chicken chow mein',line:'Made for the whole table',cls:'spec',items:[
-  ['Chicken Cheese Balls',1400,'12 pcs'],['Chicken Pasta',2800,'6–8 persons'],['Chicken Chow Mein',2800,'6–8 persons'],['Chicken Haleem',1000,'1 kg'],['Chicken Cheese Parcels',1400,'Min 12 pcs']]}
+  ['Chicken Cheese Balls',1500,'12 pcs'],['Chicken Pasta',3000,'6–8 persons'],['Chicken Chow Mein',3000,'6–8 persons'],['Chicken Haleem',1100,'1 kg'],['Chicken Cheese Parcels',1500,'Min 12 pcs']]}
 ];
 const $=s=>document.querySelector(s),book=$('#book'),holder=$('#pages'),scene=$('#scene'),left=$('#left'),cast=$('#cast');
 const ic=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
